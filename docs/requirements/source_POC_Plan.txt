@@ -1,0 +1,683 @@
+
+===== PAGE 1 =====
+ 
+ 
+AI-Enabled Succession 
+Management 
+Proof of Concept (POC) – Development Plan, Users & Roles 
+Prepared by: Bacancy Technology 
+Version: Draft 0.1 · November 2026 
+ 
+What this document covers 
+How we will build a working POC of the ALJ succession management solution on AWS, with AI 
+built into the everyday steps HR and leaders already take. 
+Who uses the system, what each role can see and do, the features to be shown, the technology, 
+the build modules, the team, and the questions we need ALJ IT and HR to answer. 
+Timelines are intentionally not included at this stage. 
+ 
+===== PAGE 2 =====
+ALJ Succession Management – AI POC Development Plan 
+1. Summary 
+ALJ wants a consistent, evidence-based way to manage succession for its leadership and key 
+corporate/entity roles. Today this kind of work usually lives in spreadsheets, slide decks and 
+meeting notes, which makes it hard to see who is ready, where the gaps are and whether agreed 
+actions are happening. 
+The POC will be a secure web application that gives ALJ one source of truth for critical roles, 
+successors, talent profiles, talent reviews and development actions. AI is built into the workflow 
+to save time and improve consistency – for example drafting talent card summaries, flagging 
+rating inconsistencies, suggesting possible successors and drafting development plans. AI 
+suggests; people decide. Every AI output shows its reasons and must be confirmed by an 
+authorised person before it counts. 
+1.1 What the POC will prove 
+● All 10 capabilities from the ALJ draft can work together end-to-end in one system, on 
+realistic sample data. 
+● Each user role can log in and complete its own tasks, seeing only what it is allowed to see. 
+● AI meaningfully reduces manual effort (e.g. preparing talent review packs, drafting IDPs) 
+while staying explainable and under human control. 
+● The architecture fits ALJ IT requirements for security, data residency and future integration 
+with ALJ’s HR system. 
+1.2 Principles we will follow 
+Principle What it means in practice 
+Evidence over 
+nomination 
+Readiness ratings must be backed by data – performance history, 
+assessments, experience – not just a manager’s opinion. 
+People decide, AI assists AI drafts, flags and suggests. A named person approves. No automated 
+talent decisions. 
+Need-to-know access Succession data is highly sensitive. Access is limited by role and by 
+entity, and every view and change is logged. 
+Values are a human 
+judgement 
+ALJ leadership principles and values / character are recorded by people. 
+AI does not score a person’s character. 
+Simple to use Built for busy executives and HR teams – clear screens, few clicks, works 
+on laptop and tablet. 
+Bacancy Technology · Draft · Page 2 
+===== PAGE 3 =====
+ALJ Succession Management – AI POC Development Plan 
+2. Users and Their Roles 
+The POC has eight user roles. Each person is also tagged to one or more ALJ entities, so an HR 
+Business Partner for one entity only sees that entity’s roles and people. 
+# Role Who this is at ALJ Main responsibilities in the system 
+1 System 
+Administrator 
+ALJ HR Systems / IT 
+team 
+Sets up users, roles and entities 
+Loads and refreshes HR data 
+Manages settings (rating scales, readiness 
+definitions, review cycles) 
+Reviews the audit log 
+2 Succession 
+Programme Owner 
+Group CHRO or 
+nominated HR leader 
+Owns the succession process across ALJ 
+Approves the critical role list and final successor 
+slates 
+Signs off 3Bs decisions for top roles 
+Monitors group-wide risk and progress 
+3 Talent Management 
+Lead 
+Group Talent / HR 
+Centre of Excellence 
+Runs the talent review cycle and calibration sessions 
+Maintains standards for 9-box, readiness and 
+evidence 
+Owns data quality and action tracking (governance) 
+Prepares review packs for leadership 
+4 HR Business 
+Partner 
+Entity or function HR 
+lead 
+Proposes critical roles for their entity 
+Maintains talent cards and successor slates for their 
+entity 
+Prepares managers for talent reviews 
+Proposes 3Bs actions and tracks IDPs 
+5 Executive Reviewer Group ExCo, Entity 
+Presidents / CEOs 
+Takes part in talent reviews and calibration 
+Approves readiness and 9-box placements for their 
+area 
+Views succession charts, risk and dashboards 
+Records values / leadership-principle considerations 
+6 Line Manager / Role 
+Holder 
+Current holder of a 
+critical role, or a leader 
+with critical roles in their 
+team 
+Nominates possible successors and an emergency 
+backup 
+Gives a first view on readiness and 9-box, with 
+evidence 
+Agrees and supports IDPs for their people 
+7 Employee 
+(Successor) 
+Talent nominated as a 
+successor (self-service 
+is optional) 
+Updates own career aspirations and mobility 
+preferences 
+Views and updates progress on their own IDP 
+Does not see succession status or 9-box ratings 
+unless ALJ decides otherwise 
+8 Assessment Partner 
+(optional) 
+External psychometric / 
+leadership assessment 
+provider 
+Uploads assessment reports for assigned people 
+only 
+No access to any other succession data 
+ 
+Bacancy Technology · Draft · Page 3 
+===== PAGE 4 =====
+ALJ Succession Management – AI POC Development Plan 
+2.1 Who can do what (access matrix) 
+Key: Full = full control · Approve = final sign-off · Edit = create and update · Propose = 
+suggest, needs approval · View = read only · Own = own record only · Entity = limited to own 
+entity · – = no access 
+Feature Admin Prog. 
+Owner 
+Talent 
+Lead 
+HRBP Exec 
+Reviewer 
+Line Mgr Employee Assessor 
+Users, roles & 
+settings Full View – – – – – – 
+HR data import Full – Edit Entity – – – – 
+Critical role list View Approve Edit Propose Approve View – – 
+Talent cards – View Edit Edit (Entity) View View (team) Own (limited) – 
+Successor 
+nomination & 
+readiness 
+– Approve Edit Edit (Entity) Approve Propose – – 
+Assessment results – View Edit View Summary Summary Own summary Upload 
+Talent review & 9-box – Approve Full Edit (Entity) Approve Propose – – 
+Succession charts & 
+risk – View View Entity View Own roles – – 
+3Bs decisions (Build/
+Buy/Borrow) – Approve Edit Propose View View – – 
+Individual 
+Development Plans – View View Edit View Edit Own – 
+Dashboards & 
+analytics – View View Entity View – – – 
+AI assistant (ask 
+questions) – Yes Yes Yes Yes Yes – – 
+Audit log View View View – – – – – 
+The AI assistant only ever answers from data the person asking is already allowed to see. 
+2.2 How the roles work together – one review cycle 
+This is the flow the POC demo will walk through, from start to finish: 
+Step What happens Led by Where AI helps 
+1. Set up HR data loaded; review cycle opened 
+with dates and scope. 
+Admin, Talent Lead Checks imported data for 
+gaps and errors. 
+2. Critical roles Roles scored on strategic importance, 
+business impact, vacancy risk and 
+continuity need; list approved. 
+HRBP → Programme 
+Owner / ExCo 
+Suggests a risk score with 
+reasons. 
+3. Talent cards Profiles completed for role holders 
+and possible successors; 
+assessments uploaded. 
+HRBP, Assessor, 
+Employee 
+Drafts a one-page summary; 
+reads assessment PDFs. 
+4. Nominate 
+successors 
+Managers nominate successors and 
+an emergency backup, with evidence 
+for readiness. 
+Line Manager, HRBP Suggests other possible 
+successors; checks if 
+evidence supports the 
+readiness level. 
+Bacancy Technology · Draft · Page 4 
+===== PAGE 5 =====
+ALJ Succession Management – AI POC Development Plan 
+Step What happens Led by Where AI helps 
+5. Talent review 
+& calibration 
+Leaders meet, compare 9-box 
+placements across entities and agree 
+final ratings. 
+Talent Lead 
+(facilitator), ExCo 
+Builds the meeting pack; 
+flags ratings that look out of 
+line. 
+6. Succession 
+charts & risk 
+Charts show coverage, readiness and 
+gaps; high-risk roles highlighted. 
+Programme Owner, 
+ExCo 
+Explains why a role is high 
+risk. 
+7. Actions Each gap gets a Build / Buy / Borrow 
+decision with owner; IDPs created for 
+successors. 
+HRBP, Line Manager, 
+Employee 
+Suggests 3Bs option and 
+drafts 70-20-10 IDP. 
+8. Follow-up Actions tracked; reminders sent; 
+progress reviewed at the next cycle. 
+Talent Lead Writes a progress summary 
+for leadership. 
+Bacancy Technology · Draft · Page 5 
+===== PAGE 6 =====
+ALJ Succession Management – AI POC Development Plan 
+3. System Flow Chart 
+The chart below shows how the whole system works from login to the next review cycle: who 
+does each step, where decisions and approvals happen, and where AI helps. 
+How to read it: blue boxes are steps done by people · diamonds are decisions or approvals · orange 
+dashed boxes show where AI helps at that step. 
+Bacancy Technology · Draft · Page 6 
+
+===== PAGE 7 =====
+ALJ Succession Management – AI POC Development Plan 
+4. POC Scope – the 10 Capabilities 
+Every capability in the ALJ draft is covered. The table shows what we will build for each and the 
+AI help built into it. 
+ALJ capability What the POC will include AI built in 
+1. Critical Role 
+Identification 
+Critical role register by entity and level 
+Scoring form: strategic importance, business 
+impact, vacancy risk, continuity need 
+Propose → approve workflow 
+Suggested risk score with 
+plain-language reasons 
+2. Successor 
+Identification & 
+Readiness 
+Successor slate per role 
+Ready Now (0–1 yr), Ready Soon (1–2 yrs), Ready 
+Later (3–5 yrs) 
+Emergency backup 
+Evidence attached to each readiness rating 
+Suggested successors from 
+the wider talent pool; “evidence 
+check” on readiness 
+3. Digital Talent Cards One profile per person: experience, performance 
+and potential history, assessments, mobility, 
+aspirations, development, readiness 
+Export to PDF 
+Auto-drafted one-page 
+summary, kept up to date 
+4. Talent Review & 9-Box 
+Calibration 
+Interactive 9-box grid (drag and drop) 
+Calibration session mode across entities 
+Change history of every rating 
+Flags ratings that do not match 
+performance data or differ by 
+entity; drafts review pack 
+5. Leadership 
+Assessment & Values 
+Upload of competency and psychometric results 
+Values / leadership-principles section recorded by 
+reviewers 
+Reads assessment PDFs and 
+pulls out key strengths and 
+gaps. Does not score values. 
+6. Succession Charts & 
+Risk 
+Visual succession chart per role and per org unit 
+Coverage, readiness, backup and gaps 
+Flags: no successor, same successor for many 
+roles, retention risk 
+Explains the main drivers of 
+risk for each role 
+7. Analytics & Decision 
+Support 
+Dashboards: role risk, coverage, pipeline strength, 
+readiness mix, diversity, bench strength 
+Filter by entity, level, function 
+“Ask a question” assistant for 
+leaders, e.g. “Which Finance 
+roles have no Ready Now 
+successor?” 
+8. 3Bs: Build, Buy, 
+Borrow 
+Each gap linked to a decision 
+Rationale, owner, due date, status 
+Suggests Build / Buy / Borrow 
+with reasons 
+9. IDPs (70-20-10) IDP per successor linked to readiness gaps 
+Assignments, exposure, coaching, acting / 
+deputising 
+Progress tracking 
+Drafts IDP from the identified 
+gaps, using 70-20-10 
+10. Governance & 
+Review Cycle 
+Review cycle set-up and status 
+Owners for data, ratings and actions 
+Reminders and overdue alerts 
+Full audit log 
+Writes cycle progress 
+summaries for leadership 
+ 
+4.1 Out of scope for the POC 
+● Live integration with ALJ’s HR system (we will use a data import file and show where the 
+connector will go). 
+● Real employee data – the POC uses realistic, made-up sample data unless ALJ agrees 
+otherwise. 
+● Arabic language and right-to-left layout (designed for, but built after the POC if needed). 
+Bacancy Technology · Draft · Page 7 
+===== PAGE 8 =====
+ALJ Succession Management – AI POC Development Plan 
+● Native mobile apps (the web app will work on tablets and phones).  
+Bacancy Technology · Draft · Page 8 
+===== PAGE 9 =====
+ALJ Succession Management – AI POC Development Plan 
+5. How AI Is Used 
+AI is part of the normal workflow rather than a separate tool. Each feature below shows its 
+suggestion, the reasons behind it and an Accept / Edit / Reject choice. We record which 
+suggestions were accepted so ALJ can judge how useful the AI is. 
+AI feature What it does Used by Human check 
+Talent card 
+summary 
+Turns a person’s data into a short, readable 
+one-page summary. 
+HRBP, ExCo HRBP reviews 
+before it is shared 
+Assessment reader Reads uploaded assessment reports and 
+pulls out key strengths, development areas 
+and fit to role. 
+Talent Lead, HRBP Talent Lead 
+confirms extract 
+Critical role risk 
+score 
+Suggests a risk level for each role and 
+explains the main drivers (e.g. no Ready 
+Now successor, retirement window). 
+HRBP, Programme 
+Owner 
+Approver confirms 
+final score 
+Successor 
+suggestions 
+Searches the wider talent pool for people 
+whose experience and skills match a role, 
+including across entities. 
+Line Manager, 
+HRBP 
+Manager decides 
+whether to nominate 
+Readiness evidence 
+check 
+Compares the readiness level given with the 
+evidence on file and points out gaps. 
+HRBP, Talent Lead Rater keeps or 
+changes the rating 
+Calibration 
+assistant 
+Flags 9-box placements that look out of line 
+with performance data or with how other 
+entities rate. 
+Talent Lead, ExCo Discussed and 
+decided in 
+calibration 
+Review pack builder Prepares the talent review pack: charts, risk 
+roles, key discussion points. 
+Talent Lead Talent Lead edits 
+before sending 
+3Bs advisor Suggests Build, Buy or Borrow for each gap, 
+with reasons (e.g. time to readiness vs. how 
+urgent the gap is). 
+HRBP, Programme 
+Owner 
+Owner records final 
+decision 
+IDP drafter Drafts a 70-20-10 development plan from 
+readiness gaps. 
+Line Manager, 
+Employee 
+Manager and 
+employee agree 
+plan 
+Ask-a-question 
+assistant 
+Answers plain-English questions about 
+succession data and links to the source 
+records. 
+Leaders, HR Answers only from 
+data the user can 
+see 
+ 
+5.1 Safeguards for responsible AI 
+● No automated decisions. AI cannot change a rating, approve a successor or close an 
+action on its own. 
+● Shows its reasons. Every suggestion lists the data it used, with links back to the records. 
+● Respects access rights. The AI only sees data the current user is allowed to see. 
+● Fairness checks. We test suggestions across gender, nationality and entity to spot unfair 
+patterns, and show diversity in dashboards. 
+● Privacy filters. Amazon Bedrock Guardrails block sensitive personal details from being 
+sent where they are not needed and filter unsuitable output. 
+● Data stays private. Amazon Bedrock does not use ALJ data to train AI models. Data is 
+stored in an AWS region agreed with ALJ IT. 
+● Values stay human. Values and character considerations are recorded by leaders, not 
+scored by AI. 
+● Full audit trail. Every AI suggestion and every human decision on it is logged.  
+Bacancy Technology · Draft · Page 9 
+===== PAGE 10 =====
+ALJ Succession Management – AI POC Development Plan 
+6. Technology 
+A modern, cloud-based web application on Amazon Web Services (AWS), using managed 
+services so the POC is secure from day one and can grow into the full solution without a rebuild. 
+6.1 How the pieces fit together 
+ 
+6.2 Technology stack 
+Layer Technology Why we chose it 
+Web app (screens) Next.js (React, TypeScript), Tailwind CSS, 
+shadcn/ui 
+Fast, modern, easy-to-use screens; works 
+on laptop and tablet 
+Charts & visuals Apache ECharts, React Flow 9-box grid, succession charts, org views 
+and dashboards 
+Application services Python with FastAPI Strong fit for AI work; clean, documented 
+APIs 
+Database Amazon Aurora PostgreSQL (Serverless v2) 
+with pgvector 
+Reliable relational data plus AI search in 
+one database 
+AI models Amazon Bedrock – Anthropic Claude 
+(Sonnet for reasoning, Haiku for quick 
+tasks); Amazon Titan embeddings 
+Leading models, run inside AWS; ALJ data 
+not used for training 
+AI safety Amazon Bedrock Guardrails; model 
+invocation logging 
+Filters sensitive data and keeps a record of 
+AI use 
+AI workflow LangGraph with Bedrock tool use Runs multi-step AI tasks (e.g. review pack) 
+in a controlled way 
+Document reading Amazon Textract Reads assessment reports and CVs 
+(PDF / scans) 
+Login & access Amazon Cognito, linked to ALJ single sign-
+on (e.g. Microsoft Entra ID) 
+Staff use their normal ALJ login; role and 
+entity-based access 
+Files Amazon S3 (encrypted) Stores reports, exports and uploads 
+Bacancy Technology · Draft · Page 10 
+
+===== PAGE 11 =====
+ALJ Succession Management – AI POC Development Plan 
+Layer Technology Why we chose it 
+Background jobs & 
+email 
+Amazon EventBridge, SQS, Lambda, SES Reminders, overdue alerts, scheduled 
+summaries 
+Hosting AWS Amplify (web), Amazon ECS Fargate 
+(services) 
+Managed, scalable, no servers to maintain 
+Security AWS KMS, Secrets Manager, WAF, 
+CloudTrail 
+Encryption, secret handling, web 
+protection, audit 
+Monitoring Amazon CloudWatch Health, performance and error tracking 
+Build & deploy AWS CDK (infrastructure as code), GitHub 
+Actions 
+Repeatable environments; easy to hand 
+over to ALJ IT 
+HR data in Excel / CSV import templates; connector 
+design for SAP SuccessFactors, Workday or 
+Oracle HCM 
+Quick start for POC, clear path to 
+integration 
+Note: the AWS region (for example UAE or Bahrain) and model availability in that region will be confirmed with 
+ALJ IT against data-residency and Saudi PDPL requirements.  
+Bacancy Technology · Draft · Page 11 
+===== PAGE 12 =====
+ALJ Succession Management – AI POC Development Plan 
+7. Key Data the System Holds 
+Data area What it holds 
+Organisation ALJ entities, functions, leadership levels, reporting lines 
+People Employee master data: role, grade, tenure, location, entity 
+Critical roles Role details, scoring on the four criteria, risk level, approval status 
+Talent cards Experience, performance and potential history, mobility, aspirations, values 
+notes 
+Assessments Competency and psychometric results, source report, key strengths and 
+gaps 
+Succession slates Successors per role, readiness band, emergency backup, evidence links 
+Talent reviews Review cycles, 9-box placements, calibration changes and reasons 
+Actions 3Bs decisions, owners, due dates; IDPs with 70-20-10 activities and 
+progress 
+AI records Each AI suggestion, the data used, and the human decision (accept / edit / 
+reject) 
+Audit log Who viewed or changed what, and when 
+ 
+7.1 Sample data for the POC 
+We will create a realistic, made-up data set shaped like ALJ, for example: 3–4 entities, around 30 
+critical roles across Group, Finance and HR, around 200 employees with performance history, 
+assessment results and career details, plus one completed past review cycle. This lets us 
+demonstrate every feature without using real personal data. If ALJ prefers, an anonymised 
+extract can be used instead.  
+Bacancy Technology · Draft · Page 12 
+===== PAGE 13 =====
+ALJ Succession Management – AI POC Development Plan 
+8. Development Plan 
+The POC is built as seven modules, delivered one after another. Each module ends with a short 
+demo to ALJ HR so feedback shapes the next module. AI features are built into each module 
+alongside the capability they support, rather than added at the end. 
+Modul
+e 
+Focus ALJ capabilities covered 
+1 Discovery & alignment All – agree definitions and scope; IT 
+alignment 
+2 Foundation Security, users & roles, data import, audit 
+(supports 10) 
+3 Critical roles & talent cards 1, 3, 5 
+4 Successors, readiness & succession charts 2, 6 
+5 Talent review & 9-box calibration 4 
+6 Actions: 3Bs & IDPs 8, 9 
+7 Analytics, governance, testing & demo 7, 10 
+ 
+Module 1 – Discovery & Alignment 
+Goal: Agree exactly what the POC must show and how ALJ defines its key terms. 
+What we build 
+● Workshops with ALJ HR on critical role criteria, readiness bands, 9-box definitions, 
+evidence rules and 3Bs rules 
+● IT alignment session: existing HR system, single sign-on, AWS region, security and data 
+rules (see Section 11) 
+● Confirm user roles and access matrix (Section 2) 
+● Clickable screen designs (wireframes) for the main journeys 
+● Sample data template and data set agreed 
+● AWS accounts and environments set up 
+AI built in 
+● Agree which AI features ALJ wants to see and what the “human check” is for each 
+Done when 
+● ALJ signs off scope, definitions, screen designs and access matrix 
+Module 2 – Foundation 
+Goal: A secure base that every later feature builds on. 
+What we build 
+● Login through ALJ single sign-on (or test logins for the POC) 
+● Role-based and entity-based access control for all eight roles 
+● Organisation structure: entities, functions, levels, reporting lines 
+● Excel / CSV import for people and history data, with validation 
+● Audit log and admin settings (rating scales, readiness bands, review cycles) 
+Bacancy Technology · Draft · Page 13 
+===== PAGE 14 =====
+ALJ Succession Management – AI POC Development Plan 
+AI built in 
+● Data quality check on import – flags missing fields, duplicates and odd values 
+Done when 
+● Each role can log in and sees only what it should 
+● Sample data loaded cleanly 
+Module 3 – Critical Roles & Talent Cards 
+Goal: Build the source of truth for critical roles and people. 
+What we build 
+● Critical role register and four-criteria scoring form 
+● Propose → review → approve workflow for the critical role list 
+● Digital talent cards with all sections from the ALJ draft 
+● Assessment upload (by HR or Assessment Partner) and values / leadership-principles 
+section 
+● Employee self-service for aspirations and mobility (optional) 
+● Talent card export to PDF 
+AI built in 
+● Suggested risk score for each role, with reasons 
+● Auto-drafted talent card summary 
+● Assessment reader that pulls key strengths and gaps from reports 
+Done when 
+● Critical role list can be built and approved 
+● Talent cards complete for all sample successors 
+Module 4 – Successors, Readiness & Succession Charts 
+Goal: Show who can step into each critical role and where the gaps are. 
+What we build 
+● Successor slate per role with Ready Now / Soon / Later and emergency backup 
+● Evidence attached to each readiness rating 
+● Succession chart per role and per org unit 
+● Risk flags: no credible successor, one person covering many roles, retention concern, high 
+continuity risk 
+AI built in 
+● Successor suggestions from the wider talent pool (AI search on skills and experience) 
+● Readiness evidence check 
+● Plain-language explanation of why a role is high risk 
+Done when 
+● A leader can open any critical role and see its successors, readiness, backup and risk in 
+one view 
+Module 5 – Talent Review & 9-Box Calibration 
+Goal: Run a structured, consistent talent review across entities. 
+What we build 
+● Review cycle set-up (scope, participants, dates) 
+Bacancy Technology · Draft · Page 14 
+===== PAGE 15 =====
+ALJ Succession Management – AI POC Development Plan 
+● Interactive 9-box grid with drag and drop 
+● Calibration session mode: compare across entities, record reasons for every change 
+● Final sign-off and locked results for the cycle 
+AI built in 
+● Calibration assistant flags ratings out of line with performance data or other entities 
+● Review pack builder for the session 
+Done when 
+● A full mock calibration session can be run in the system and signed off 
+Module 6 – Actions: 3Bs & Individual Development Plans 
+Goal: Turn gaps into clear, owned actions. 
+What we build 
+● Each succession gap linked to a Build, Buy or Borrow decision with rationale, owner and 
+due date 
+● IDP builder using 70-20-10 (experience, exposure, education), including acting / deputising 
+opportunities 
+● Progress tracking visible to manager, employee and HR 
+AI built in 
+● 3Bs advisor with reasons 
+● IDP drafter from readiness gaps 
+Done when 
+● Every high-risk role has an owned action; every Ready Soon successor has an IDP 
+Module 7 – Analytics, Governance, Testing & Demo 
+Goal: Give leaders the big picture, close the loop on governance and prepare the final demo. 
+What we build 
+● Dashboards: role risk, successor coverage, pipeline strength, readiness mix, diversity, 
+bench strength 
+● Governance tracker: data owners, overdue actions, review cycle status 
+● Email reminders and overdue alerts 
+● Testing: functions, access rights, security checks, performance, and AI quality and fairness 
+tests 
+● End-to-end demo for ALJ HR, IT and leadership; handover pack 
+AI built in 
+● Ask-a-question assistant for leaders 
+● Cycle progress summary for leadership 
+Done when 
+● POC success criteria met (Section 10) 
+● ALJ decision on next step  
+Bacancy Technology · Draft · Page 15 
+===== PAGE 16 =====
+ALJ Succession Management – AI POC Development Plan 
+9. POC Success Criteria 
+Area How we will measure it 
+Coverage All 10 ALJ capabilities shown working end-to-end on sample data 
+Roles & access All 8 roles tested; no user can see data outside their role or entity 
+Time saved Talent review pack and IDP drafts produced in minutes rather than hours 
+(compared with current manual effort) 
+AI usefulness Share of AI suggestions accepted or lightly edited by HR testers 
+AI trust Every AI output shows reasons and sources; no AI output takes effect 
+without human approval 
+ 
+ 
+Glossary 
+Term Meaning 
+9-box A grid that places people by performance (now) and potential (future), used 
+to compare talent consistently 
+70-20-10 Development mix: about 70% on-the-job experience, 20% learning from 
+others, 10% formal training 
+3Bs Build (develop internally), Buy (hire externally), Borrow (interim or temporary 
+resourcing) 
+IDP Individual Development Plan 
+Emergency backup Person who can cover a role at short notice if the holder leaves suddenly 
+Amazon Bedrock AWS service that gives secure access to leading AI models such as 
+Anthropic Claude 
+pgvector / AI search Lets the system find people with similar skills and experience by meaning, 
+not just keywords 
+POC Proof of Concept – a working model to prove the approach before full build 
+ 
+Bacancy Technology · Draft · Page 16 

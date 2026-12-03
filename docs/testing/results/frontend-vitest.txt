@@ -1,0 +1,20 @@
+
+ RUN  v5.1.2 D:/Projects/alj-succession-poc/frontend
+
+ ✓ tests/frontend.test.tsx > api client > sends the CSRF header and same-origin credentials on writes 4ms
+ ✓ tests/frontend.test.tsx > api client > maps backend error envelopes to ApiError and readable validation messages 1ms
+ ✓ tests/frontend.test.tsx > api client > calls the unauthorized handler on 401 (session expiry) 1ms
+ ✓ tests/frontend.test.tsx > api client > reports network failures clearly 0ms
+ ✓ tests/frontend.test.tsx > DataState and badges > renders loading, error (with retry) and empty states 109ms
+ ✓ tests/frontend.test.tsx > DataState and badges > status badge always shows a text label (not colour alone) 4ms
+ ✓ tests/frontend.test.tsx > AISuggestionPanel > shows provider label, evidence links, inferences and missing data 27ms
+ ✓ tests/frontend.test.tsx > AISuggestionPanel > Accept posts an ACCEPT decision to the backend 84ms
+ ✓ tests/frontend.test.tsx > AISuggestionPanel > Reject requires a reason before it can be confirmed 29ms
+ ✓ tests/frontend.test.tsx > AISuggestionPanel > hides decision buttons when the user may only view 5ms
+ ✓ tests/frontend.test.tsx > AppShell navigation > shows only items the user's permissions allow (convenience only — API enforces) 44ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  12:23:46
+   Duration  2.68s (environment 57%, setup 16%, tests 12%, import 11%, transform 3%, worker 1%)
+

@@ -1,0 +1,8 @@
+employee_no,first_name,last_name,email,job_title,grade,entity_code,function_code,level_code,manager_employee_no,location,hire_date,date_of_birth,gender,nationality_group,retention_risk
+S9001,Nadia,Fictional,s9001@sample-alj.example.com,Financial Analyst,G11,EIC,FIN,L5,,Dammam,2022-03-01,1994-05-12,F,Other,LOW
+S9002,Karim,Placeholder,s9002@sample-alj.example.com,Treasury Analyst,G11,EIC,FIN,L5,S9001,Dammam,2021-07-15,1991-11-02,M,Saudi,MEDIUM
+S9002,Duplicate,Row,dup@sample-alj.example.com,Analyst,G11,EIC,FIN,L5,,Dammam,2021-07-15,1990-01-01,M,Saudi,LOW
+S9003,Future,Hire,s9003@sample-alj.example.com,Analyst,G11,EIC,FIN,L5,,Dammam,2099-01-01,1992-01-01,F,Other,LOW
+S9004,Unknown,Entity,s9004@sample-alj.example.com,Analyst,G11,XYZ,FIN,L5,,Dammam,2020-01-01,1990-01-01,M,Other,LOW
+S9005,Missing,Birth,s9005@sample-alj.example.com,Analyst,G11,ADC,FIN,L5,,Riyadh,2020-01-01,,M,Other,LOW
+S9006,Bad,Email,not-an-email,Analyst,G11,ADC,FIN,L5,,Riyadh,2020-01-01,1990-01-01,M,Other,LOW

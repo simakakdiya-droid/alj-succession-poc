@@ -1,0 +1,87 @@
+........................................................................ [ 94%]
+....                                                                     [100%]
+=================================== PASSES ====================================
+_________________________________ test_health _________________________________
+---------------------------- Captured stdout setup ----------------------------
+{'entities': 4, 'employees': 200, 'critical_roles': 30, 'slate_entries': 68, 'assessments': 49, 'users': 10, 'review_cycles': 2, 'placements': 140, 'idps': 9, 'actions_3b': 4}
+---------------------------- Captured stderr setup ----------------------------
+D:\Projects\alj-succession-poc\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+=========================== short test summary info ===========================
+PASSED test_foundation.py::test_health
+PASSED test_foundation.py::test_login_valid_returns_token_and_cookie
+PASSED test_foundation.py::test_login_invalid_password
+PASSED test_foundation.py::test_login_unknown_user_same_error
+PASSED test_foundation.py::test_no_token_401
+PASSED test_foundation.py::test_tampered_token_401
+PASSED test_foundation.py::test_expired_token_401
+PASSED test_foundation.py::test_logout_revokes_token
+PASSED test_foundation.py::test_cookie_auth_requires_csrf_header_for_writes
+PASSED test_foundation.py::test_account_lockout_after_failed_attempts
+PASSED test_foundation.py::test_acc03_users_and_settings_admin_po_only[admin-200]
+PASSED test_foundation.py::test_acc03_users_and_settings_admin_po_only[programme.owner-200]
+PASSED test_foundation.py::test_acc03_users_and_settings_admin_po_only[talent.lead-403]
+PASSED test_foundation.py::test_acc03_users_and_settings_admin_po_only[hrbp.energy-403]
+PASSED test_foundation.py::test_acc03_users_and_settings_admin_po_only[exec.automotive-403]
+PASSED test_foundation.py::test_acc03_users_and_settings_admin_po_only[line.manager-403]
+PASSED test_foundation.py::test_acc03_users_and_settings_admin_po_only[employee-403]
+PASSED test_foundation.py::test_acc03_users_and_settings_admin_po_only[assessor-403]
+PASSED test_foundation.py::test_acc15_audit_log_admin_po_tl_only[admin-200]
+PASSED test_foundation.py::test_acc15_audit_log_admin_po_tl_only[programme.owner-200]
+PASSED test_foundation.py::test_acc15_audit_log_admin_po_tl_only[talent.lead-200]
+PASSED test_foundation.py::test_acc15_audit_log_admin_po_tl_only[hrbp.energy-403]
+PASSED test_foundation.py::test_acc15_audit_log_admin_po_tl_only[exec.automotive-403]
+PASSED test_foundation.py::test_acc15_audit_log_admin_po_tl_only[line.manager-403]
+PASSED test_foundation.py::test_acc15_audit_log_admin_po_tl_only[employee-403]
+PASSED test_foundation.py::test_acc15_audit_log_admin_po_tl_only[assessor-403]
+PASSED test_foundation.py::test_acc03_settings_manage_admin_only
+PASSED test_foundation.py::test_acc06_admin_has_no_talent_card_access
+PASSED test_foundation.py::test_acc02_hrbp_card_scope_limited_to_entity
+PASSED test_foundation.py::test_acc06_line_manager_sees_only_team
+PASSED test_foundation.py::test_acc17_18_employee_and_assessor_cannot_browse_people[employee]
+PASSED test_foundation.py::test_acc17_18_employee_and_assessor_cannot_browse_people[assessor]
+PASSED test_foundation.py::test_entity_scope_on_employee_master
+PASSED test_foundation.py::test_employee_create_persist_and_audit
+PASSED test_foundation.py::test_employee_create_validation_errors
+PASSED test_foundation.py::test_hrbp_cannot_create_employee_in_other_entity
+PASSED test_foundation.py::test_login_is_audited
+PASSED test_foundation.py::test_audit_log_is_append_only
+PASSED test_foundation.py::test_failed_login_audit_has_no_password
+PASSED test_foundation.py::test_import_validate_flags_dq_issues_and_commit
+PASSED test_foundation.py::test_import_rejects_missing_columns_and_bad_type
+PASSED test_foundation.py::test_import_forbidden_for_exec
+PASSED test_foundation.py::test_performance_import
+PASSED test_foundation.py::test_ai_decision_reject_requires_reason_and_is_recorded
+PASSED test_foundation.py::test_ai_suggestion_not_visible_to_unrelated_user
+PASSED test_foundation.py::test_admin_user_lifecycle
+PASSED test_foundation.py::test_permission_change_takes_effect_and_lockout_guard
+PASSED test_modules.py::test_cr03_propose_review_approve_workflow
+PASSED test_modules.py::test_cr_hrbp_cannot_propose_for_other_entity
+PASSED test_modules.py::test_cr_score_validation
+PASSED test_modules.py::test_cr_list_scoped
+PASSED test_modules.py::test_cr04_ai_risk_requires_approver_to_confirm
+PASSED test_modules.py::test_tcard01_full_card_and_audit_view
+PASSED test_modules.py::test_acc06_card_scope_line_manager_and_employee
+PASSED test_modules.py::test_acc17_employee_self_service
+PASSED test_modules.py::test_as02_values_notes_human_only
+PASSED test_modules.py::test_tcard03_ai_summary_excludes_values_and_needs_hr_approval
+PASSED test_modules.py::test_tcard02_pdf_export
+PASSED test_modules.py::test_acc18_assessor_upload_assigned_only
+PASSED test_modules.py::test_as03_assessment_reader_and_injection_guard
+PASSED test_modules.py::test_suc_line_manager_nominates_hrbp_accepts
+PASSED test_modules.py::test_suc03_single_emergency_backup
+PASSED test_modules.py::test_suc07_slate_submit_review_approve
+PASSED test_modules.py::test_suc05_successor_suggestions_respect_scope
+PASSED test_modules.py::test_suc06_evidence_check_flags_weak_ready_now
+PASSED test_modules.py::test_rk_overview_and_risk_explain
+PASSED test_modules.py::test_tr_full_mock_calibration_and_signoff
+PASSED test_modules.py::test_b3_propose_and_signoff_rules
+PASSED test_modules.py::test_b3_ai_advisor_accept_creates_owned_action
+PASSED test_modules.py::test_idp_ai_draft_agree_progress
+PASSED test_modules.py::test_an_dashboards_scoped_and_persisted
+PASSED test_modules.py::test_an03_assistant_scoped_answers
+PASSED test_modules.py::test_gov_tracker_scan_and_summary
+PASSED test_modules.py::test_ai03_no_ai_suggestion_changes_business_data_without_decision
+PASSED test_quality.py::test_ai06_successor_suggestion_fairness
+PASSED test_quality.py::test_performance_key_endpoints
+76 passed in 26.44s
